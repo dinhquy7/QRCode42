@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#004a99" />
+  <title>QR Thanh Toán - CHXD 42</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --plx-blue: #004a99;
+      --plx-dark: #002d62;
+      --plx-orange: #f37021;
+      --bg-color: #eef2f6;
+      --card-bg: #ffffff;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --border-color: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;
+    }
+
+    body.sunlight-mode {
+      background-color: #ffffff;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      background: var(--card-bg);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 20px rgba(0, 45, 98, 0.08);
+    }
+
+    @media (min-width: 480px) {
+      body {
+        padding: 12px;
+        align-items: center;
+      }
+      .app-container {
+        min-height: auto;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid #dbeafe;
+      }
+    }
+
+    body.sunlight-mode .app-container {
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      max-width: 100%;
+    }
+
+    /* Header Petrolimex */
+    .header {
+      background: linear-gradient(135deg, var(--plx-blue) 0%, var(--plx-dark) 100%);
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 4px solid var(--plx-orange);
+      flex-shrink: 0;
+    }
+
+    .header-title h1 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .header-title p {
+      font-size: 12px;
+      color: #dbeafe;
+      margin-top: 2px;
+    }
+
+    .sun-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    body.sunlight-mode .sun-btn {
+      background: var(--plx-orange);
+      border-color: var(--plx-orange);
+    }
+
+    /* Khu vực nhập tiền */
+    .amount-section {
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-bottom: 1px dashed var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .input-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      height: 48px;
+      padding: 0 64px 0 14px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--plx-blue);
+      background: #ffffff;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    /* Ẩn tuyệt đối nút mũi tên tăng giảm nếu trình duyệt tự thêm */
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .input-wrapper input:focus {
+      border-color: var(--plx-orange);
+    }
+
+    .input-wrapper input::placeholder {
+      font-size: 14px;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #e2e8f0;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .clear-btn:active {
+      background: #cbd5e1;
+    }
+
+    .quick-pills {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 9px 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--plx-dark);
+      cursor: pointer;
+    }
+
+    .pill:active, .pill.active {
+      background: var(--plx-orange);
+      color: #ffffff;
+      border-color: var(--plx-orange);
+    }
+
+    /* Khu vực QR chính */
+    .qr-section {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .qr-frame {
+      padding: 12px;
+      background: #ffffff;
+      border: 3px solid var(--plx-orange);
+      border-radius: 18px;
+      box-shadow: 0 6px 18px rgba(243, 112, 33, 0.14);
+    }
+
+    body.sunlight-mode .qr-frame {
+      border-color: #000000;
+      box-shadow: none;
+      padding: 14px;
+    }
+
+    #qrcode {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #qrcode img, #qrcode canvas {
+      display: block;
+      width: min(58vw, 230px) !important;
+      height: min(58vw, 230px) !important;
+    }
+
+    .amount-badge {
+      margin-top: 12px;
+      font-size: 25px;
+      font-weight: 800;
+      color: #dc2626;
+      letter-spacing: -0.3px;
+      text-align: center;
+    }
+
+    .amount-badge.static-mode {
+      font-size: 16px;
+      color: var(--plx-blue);
+      text-transform: uppercase;
+    }
+
+    /* Thông tin tài khoản */
+    .info-box {
+      width: 100%;
+      margin-top: 14px;
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .info-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 3px 0;
+    }
+
+    .info-line + .info-line {
+      border-top: 1px solid #e2e8f0;
+      margin-top: 4px;
+      padding-top: 5px;
+    }
+
+    .info-label {
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .info-value {
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    /* Lịch sử gần đây */
+    .recent-bar {
+      width: 100%;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .recent-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .recent-chip {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: none;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <div class="header">
+    <div class="header-title">
+      <h1>PETROLIMEX KHÁNH HÒA</h1>
+      <p>CHXD Số 42 • VietQR HDBank</p>
+    </div>
+    <button class="sun-btn" id="sunBtn" onclick="toggleSunlight()">☀ Ngoài trời</button>
+  </div>
+
+  <div class="amount-section">
+    <div class="input-wrapper">
+      <input
+        type="text"
+        id="amountInput"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        maxlength="9"
+        placeholder="Nhập tiền (VD: 50 = 50.000đ)"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+      />
+      <button class="clear-btn" onclick="clearAmount()">Xóa</button>
+    </div>
+
+    <div class="quick-pills" id="quickPills">
+      <button class="pill" onclick="selectQuick(30, this)">30k</button>
+      <button class="pill" onclick="selectQuick(50, this)">50k</button>
+      <button class="pill" onclick="selectQuick(100, this)">100k</button>
+      <button class="pill" onclick="selectQuick(200, this)">200k</button>
+      <button class="pill" onclick="selectQuick(500, this)">500k</button>
+    </div>
+  </div>
+
+  <div class="qr-section">
+    <div class="qr-frame">
+      <div id="qrcode"></div>
+    </div>
+
+    <div class="amount-badge static-mode" id="amountBadge">QUÉT MÃ THANH TOÁN</div>
+
+    <div class="info-box">
+      <div class="info-line">
+        <span class="info-label">Người nhận:</span>
+        <span class="info-value">PETROLIMEX KHANH HOA-CH 42</span>
+      </div>
+      <div class="info-line">
+        <span class="info-label">STK QR (HDBank):</span>
+        <span class="info-value">VPLX04400059</span>
+      </div>
+      <div class="info-line">
+        <span class="info-label">Nội dung:</span>
+        <span class="info-value" style="font-size: 11.5px;">MID 004400680000018 PLX KHANHHOA CH 42 CK thanh toan</span>
+      </div>
+    </div>
+
+    <div class="recent-bar" id="recentBar" style="display: none;">
+      <span class="recent-label">Gần đây:</span>
+      <div id="recentList" style="display: flex; gap: 6px;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const CONFIG = {
+    bankBin: "970437", // HDBank
+    accountNo: "VPLX04400059",
+    purpose: "MID 004400680000018 PLX KHANHHOA CH 42 CK thanh toan"
+  };
+
+  const amountInput = document.getElementById("amountInput");
+  const amountBadge = document.getElementById("amountBadge");
+  const qrContainer = document.getElementById("qrcode");
+  const recentBar = document.getElementById("recentBar");
+  const recentList = document.getElementById("recentList");
+
+  let recentAmounts = JSON.parse(localStorage.getItem("chxd42_recent_qr") || "[]");
+  let historyTimer = null;
+
+  // Khóa lăn chuột và chặn phím không phải số
+  amountInput.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
+
+  amountInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      amountInput.blur();
+      return;
+    }
+    const allowedKeys = ["Backspace", "Delete", "ArrowLeft", "ArrowRight", "Tab", "Home", "End"];
+    if (allowedKeys.includes(e.key) || e.ctrlKey || e.metaKey) return;
+    if (!/^[0-9]$/.test(e.key)) {
+      e.preventDefault();
+    }
+  });
+
+  // Lọc sạch mọi ký tự không phải số (kể cả khi dán hoặc nhập từ bàn phím ảo)
+  amountInput.addEventListener("input", () => {
+    clearActivePills();
+    const digitsOnly = amountInput.value.replace(/\D/g, "");
+    if (amountInput.value !== digitsOnly) {
+      amountInput.value = digitsOnly;
+    }
+    const finalVND = parseAmount(digitsOnly);
+    renderQR(finalVND);
+  });
+
+  function formatTLV(tag, value) {
+    const len = value.length.toString().padStart(2, "0");
+    return `${tag}${len}${value}`;
+  }
+
+  function crc16(str) {
+    let crc = 0xFFFF;
+    for (let i = 0; i < str.length; i++) {
+      crc ^= str.charCodeAt(i) << 8;
+      for (let j = 0; j < 8; j++) {
+        if ((crc & 0x8000) !== 0) {
+          crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+        } else {
+          crc = (crc << 1) & 0xFFFF;
+        }
+      }
+    }
+    return crc.toString(16).toUpperCase().padStart(4, "0");
+  }
+
+  function buildVietQRString(amountVND) {
+    const tag00 = formatTLV("00", "01");
+    const tag01 = formatTLV("01", amountVND > 0 ? "12" : "11");
+
+    const guid = formatTLV("00", "A000000727");
+    const bankInfo = formatTLV("00", CONFIG.bankBin) + formatTLV("01", CONFIG.accountNo);
+    const merchantInfo = formatTLV("01", bankInfo);
+    const serviceCode = formatTLV("02", "QRIBFTTA");
+    const tag38 = formatTLV("38", guid + merchantInfo + serviceCode);
+
+    const tag53 = formatTLV("53", "704");
+    const tag54 = amountVND > 0 ? formatTLV("54", amountVND.toString()) : "";
+    const tag58 = formatTLV("58", "VN");
+
+    const subTag08 = formatTLV("08", CONFIG.purpose);
+    const tag62 = formatTLV("62", subTag08);
+
+    const rawPayload = tag00 + tag01 + tag38 + tag53 + tag54 + tag58 + tag62 + "6304";
+    const checksum = crc16(rawPayload);
+
+    return rawPayload + checksum;
+  }
+
+  function renderQR(amountVND = 0) {
+    qrContainer.innerHTML = "";
+    const qrPayload = buildVietQRString(amountVND);
+
+    new QRCode(qrContainer, {
+      text: qrPayload,
+      width: 240,
+      height: 240,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+
+    if (amountVND > 0) {
+      amountBadge.textContent = amountVND.toLocaleString("vi-VN") + " VND";
+      amountBadge.classList.remove("static-mode");
+      scheduleSaveHistory(amountVND);
+    } else {
+      amountBadge.textContent = "QUÉT MÃ THANH TOÁN";
+      amountBadge.classList.add("static-mode");
+    }
+  }
+
+  function parseAmount(digits) {
+    const num = parseInt(digits, 10);
+    if (isNaN(num) || num <= 0) return 0;
+    return num < 1000 ? num * 1000 : num;
+  }
+
+  function clearActivePills() {
+    document.querySelectorAll(".pill").forEach((btn) => btn.classList.remove("active"));
+  }
+
+  function selectQuick(kAmount, btnEl) {
+    clearActivePills();
+    if (btnEl) btnEl.classList.add("active");
+    amountInput.value = kAmount.toString();
+    amountInput.blur();
+    renderQR(kAmount * 1000);
+  }
+
+  function clearAmount() {
+    clearActivePills();
+    amountInput.value = "";
+    renderQR(0);
+    amountInput.focus();
+  }
+
+  function scheduleSaveHistory(amountVND) {
+    clearTimeout(historyTimer);
+    historyTimer = setTimeout(() => {
+      recentAmounts = [amountVND, ...recentAmounts.filter((item) => item !== amountVND)].slice(0, 5);
+      localStorage.setItem("chxd42_recent_qr", JSON.stringify(recentAmounts));
+      renderHistory();
+    }, 1500);
+  }
+
+  function renderHistory() {
+    if (!recentAmounts.length) {
+      recentBar.style.display = "none";
+      return;
+    }
+    recentBar.style.display = "flex";
+    recentList.innerHTML = recentAmounts
+      .map(
+        (amt) =>
+          `<button class="recent-chip" onclick="applyHistory(${amt})">${(amt / 1000).toLocaleString("vi-VN")}k</button>`
+      )
+      .join("");
+  }
+
+  function applyHistory(amountVND) {
+    clearActivePills();
+    amountInput.value = (amountVND >= 1000 && amountVND % 1000 === 0 ? amountVND / 1000 : amountVND).toString();
+    renderQR(amountVND);
+  }
+
+  function toggleSunlight() {
+    document.body.classList.toggle("sunlight-mode");
+    const isSun = document.body.classList.contains("sunlight-mode");
+    document.getElementById("sunBtn").textContent = isSun ? "☾ Mặc định" : "☀ Ngoài trời";
+  }
+
+  // Khởi tạo
+  renderHistory();
+  renderQR(0);
+</script>
+
+</body>
+</html>
