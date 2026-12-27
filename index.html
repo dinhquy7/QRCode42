@@ -145,15 +145,10 @@
       -webkit-appearance: none;
     }
 
-    /* Ẩn tuyệt đối nút mũi tên tăng giảm nếu trình duyệt tự thêm */
-    input::-webkit-outer-spin-button,
-    input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-
-    .input-wrapper input:focus {
+    .input-wrapper input:focus,
+    .input-wrapper input.np-active {
       border-color: var(--plx-orange);
+      box-shadow: 0 0 0 3px rgba(243, 112, 33, 0.16);
     }
 
     .input-wrapper input::placeholder {
@@ -293,33 +288,102 @@
       word-break: break-word;
     }
 
-    /* Lịch sử gần đây */
-    .recent-bar {
-      width: 100%;
-      margin-top: 12px;
+    /* Custom Numeric Keypad (chỉ hiển thị trên Mobile/Tablet) */
+    .numpad-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.18);
+      z-index: 9998;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    .numpad-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .numpad-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #e5e9f0;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.18);
+      padding: 10px 10px calc(12px + env(safe-area-inset-bottom, 0px));
+      z-index: 9999;
+      max-width: 480px;
+      margin: 0 auto;
+      transform: translateY(105%);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .numpad-sheet.open {
+      transform: translateY(0);
+    }
+
+    .numpad-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1.08fr;
+      grid-template-rows: repeat(4, 56px);
+      gap: 8px;
+    }
+
+    .np-key {
+      background: #ffffff;
+      border: none;
+      border-radius: 16px;
+      font-size: 1.55rem;
+      font-weight: 500;
+      color: #0f172a;
       display: flex;
       align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-    }
-
-    .recent-label {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .recent-chip {
-      background: #e0f2fe;
-      color: #0369a1;
-      border: none;
-      border-radius: 7px;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
+      justify-content: center;
       cursor: pointer;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      transition: transform 0.06s ease, background 0.1s ease;
+    }
+
+    .np-key:active {
+      background: #dbeafe;
+      transform: scale(0.96);
+    }
+
+    .np-key.np-del {
+      grid-column: 4;
+      grid-row: 1 / span 2;
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .np-key.np-done {
+      grid-column: 4;
+      grid-row: 3 / span 2;
+      background: #004a99;
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .np-key.np-done:active {
+      background: #003570;
+    }
+
+    .np-key.np-000 {
+      font-size: 1.35rem;
+    }
+
+    .np-key.np-dot {
+      font-size: 1.8rem;
+      font-weight: 700;
+      opacity: 0.35;
+      pointer-events: none;
     }
   </style>
 </head>
@@ -341,8 +405,8 @@
         id="amountInput"
         inputmode="numeric"
         pattern="[0-9]*"
-        maxlength="9"
-        placeholder="Nhập tiền (VD: 50 = 50.000đ)"
+        maxlength="6"
+        placeholder="Nhập số tiền (VD: 1500 = 1.500.000đ)"
         autocomplete="off"
         autocorrect="off"
         spellcheck="false"
@@ -380,11 +444,36 @@
         <span class="info-value" style="font-size: 11.5px;">MID 004400680000018 PLX KHANHHOA CH 42 CK thanh toan</span>
       </div>
     </div>
+  </div>
+</div>
 
-    <div class="recent-bar" id="recentBar" style="display: none;">
-      <span class="recent-label">Gần đây:</span>
-      <div id="recentList" style="display: flex; gap: 6px;"></div>
-    </div>
+<!-- Bàn phím số tùy chỉnh (chỉ kích hoạt trên điện thoại/tablet) -->
+<div class="numpad-backdrop" id="numpadBackdrop" onclick="closeNumpad()"></div>
+<div class="numpad-sheet" id="numpadSheet" role="dialog" aria-label="Bàn phím nhập số">
+  <div class="numpad-grid">
+    <button type="button" class="np-key" onclick="npPress('1')">1</button>
+    <button type="button" class="np-key" onclick="npPress('2')">2</button>
+    <button type="button" class="np-key" onclick="npPress('3')">3</button>
+    <button type="button" class="np-key np-del" onclick="npBackspace()" aria-label="Xóa">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+        <line x1="18" y1="9" x2="12" y2="15"></line>
+        <line x1="12" y1="9" x2="18" y2="15"></line>
+      </svg>
+    </button>
+
+    <button type="button" class="np-key" onclick="npPress('4')">4</button>
+    <button type="button" class="np-key" onclick="npPress('5')">5</button>
+    <button type="button" class="np-key" onclick="npPress('6')">6</button>
+
+    <button type="button" class="np-key" onclick="npPress('7')">7</button>
+    <button type="button" class="np-key" onclick="npPress('8')">8</button>
+    <button type="button" class="np-key" onclick="npPress('9')">9</button>
+    <button type="button" class="np-key np-done" onclick="closeNumpad()">Xong</button>
+
+    <button type="button" class="np-key np-000" onclick="npPress('000')">000</button>
+    <button type="button" class="np-key" onclick="npPress('0')">0</button>
+    <button type="button" class="np-key np-dot" aria-hidden="true">.</button>
   </div>
 </div>
 
@@ -395,16 +484,49 @@
     purpose: "MID 004400680000018 PLX KHANHHOA CH 42 CK thanh toan"
   };
 
+  const MAX_DIGITS = 6; // Tối đa 6 chữ số (999999 => 999.999.000 VND)
   const amountInput = document.getElementById("amountInput");
   const amountBadge = document.getElementById("amountBadge");
   const qrContainer = document.getElementById("qrcode");
-  const recentBar = document.getElementById("recentBar");
-  const recentList = document.getElementById("recentList");
+  const numpadSheet = document.getElementById("numpadSheet");
+  const numpadBackdrop = document.getElementById("numpadBackdrop");
 
-  let recentAmounts = JSON.parse(localStorage.getItem("chxd42_recent_qr") || "[]");
-  let historyTimer = null;
+  // Nhận diện thiết bị cảm ứng / di động
+  function isTouchDevice() {
+    const hasTouch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
+    const coarsePointer = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    const mobileUA = /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent || "");
+    return (hasTouch && coarsePointer) || mobileUA;
+  }
 
-  // Khóa lăn chuột và chặn phím không phải số
+  function openNumpad() {
+    amountInput.classList.add("np-active");
+    numpadBackdrop.classList.add("open");
+    numpadSheet.classList.add("open");
+  }
+
+  function closeNumpad() {
+    amountInput.classList.remove("np-active");
+    numpadBackdrop.classList.remove("open");
+    numpadSheet.classList.remove("open");
+  }
+
+  // Phân luồng thao tác theo thiết bị: Mobile mở numpad, Desktop dùng bàn phím vật lý
+  amountInput.addEventListener("pointerdown", (e) => {
+    const isTouchInteraction = (e.pointerType === "touch" || e.pointerType === "pen") || isTouchDevice();
+    if (isTouchInteraction) {
+      e.preventDefault();
+      amountInput.setAttribute("readonly", "readonly");
+      amountInput.setAttribute("inputmode", "none");
+      openNumpad();
+    } else {
+      amountInput.removeAttribute("readonly");
+      amountInput.setAttribute("inputmode", "numeric");
+      closeNumpad();
+    }
+  });
+
+  // Khóa lăn chuột và chặn phím không phải số trên Desktop
   amountInput.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
 
   amountInput.addEventListener("keydown", (e) => {
@@ -420,16 +542,34 @@
     }
   });
 
-  // Lọc sạch mọi ký tự không phải số (kể cả khi dán hoặc nhập từ bàn phím ảo)
+  // Lọc sạch ký tự không phải số khi gõ trên Desktop hoặc dán (Paste)
   amountInput.addEventListener("input", () => {
     clearActivePills();
-    const digitsOnly = amountInput.value.replace(/\D/g, "");
+    let digitsOnly = amountInput.value.replace(/\D/g, "").slice(0, MAX_DIGITS);
+    if (digitsOnly === "0") digitsOnly = "";
     if (amountInput.value !== digitsOnly) {
       amountInput.value = digitsOnly;
     }
-    const finalVND = parseAmount(digitsOnly);
-    renderQR(finalVND);
+    renderQR(parseAmount(digitsOnly));
   });
+
+  function npPress(val) {
+    clearActivePills();
+    let cur = amountInput.value.replace(/\D/g, "");
+    if (cur === "0") cur = "";
+    const next = cur + val;
+    if (next.length > MAX_DIGITS) return;
+    amountInput.value = next;
+    renderQR(parseAmount(next));
+  }
+
+  function npBackspace() {
+    clearActivePills();
+    const cur = amountInput.value.replace(/\D/g, "");
+    const next = cur.slice(0, -1);
+    amountInput.value = next;
+    renderQR(parseAmount(next));
+  }
 
   function formatTLV(tag, value) {
     const len = value.length.toString().padStart(2, "0");
@@ -490,7 +630,6 @@
     if (amountVND > 0) {
       amountBadge.textContent = amountVND.toLocaleString("vi-VN") + " VND";
       amountBadge.classList.remove("static-mode");
-      scheduleSaveHistory(amountVND);
     } else {
       amountBadge.textContent = "QUÉT MÃ THANH TOÁN";
       amountBadge.classList.add("static-mode");
@@ -500,7 +639,7 @@
   function parseAmount(digits) {
     const num = parseInt(digits, 10);
     if (isNaN(num) || num <= 0) return 0;
-    return num < 1000 ? num * 1000 : num;
+    return num * 1000;
   }
 
   function clearActivePills() {
@@ -511,6 +650,7 @@
     clearActivePills();
     if (btnEl) btnEl.classList.add("active");
     amountInput.value = kAmount.toString();
+    closeNumpad();
     amountInput.blur();
     renderQR(kAmount * 1000);
   }
@@ -519,36 +659,12 @@
     clearActivePills();
     amountInput.value = "";
     renderQR(0);
-    amountInput.focus();
-  }
-
-  function scheduleSaveHistory(amountVND) {
-    clearTimeout(historyTimer);
-    historyTimer = setTimeout(() => {
-      recentAmounts = [amountVND, ...recentAmounts.filter((item) => item !== amountVND)].slice(0, 5);
-      localStorage.setItem("chxd42_recent_qr", JSON.stringify(recentAmounts));
-      renderHistory();
-    }, 1500);
-  }
-
-  function renderHistory() {
-    if (!recentAmounts.length) {
-      recentBar.style.display = "none";
-      return;
+    if (isTouchDevice()) {
+      openNumpad();
+    } else {
+      amountInput.removeAttribute("readonly");
+      amountInput.focus();
     }
-    recentBar.style.display = "flex";
-    recentList.innerHTML = recentAmounts
-      .map(
-        (amt) =>
-          `<button class="recent-chip" onclick="applyHistory(${amt})">${(amt / 1000).toLocaleString("vi-VN")}k</button>`
-      )
-      .join("");
-  }
-
-  function applyHistory(amountVND) {
-    clearActivePills();
-    amountInput.value = (amountVND >= 1000 && amountVND % 1000 === 0 ? amountVND / 1000 : amountVND).toString();
-    renderQR(amountVND);
   }
 
   function toggleSunlight() {
@@ -557,9 +673,12 @@
     document.getElementById("sunBtn").textContent = isSun ? "☾ Mặc định" : "☀ Ngoài trời";
   }
 
-  // Khởi tạo
-  renderHistory();
+  // Khởi tạo: tự động focus ô nhập nếu mở trên máy tính
   renderQR(0);
+  if (!isTouchDevice()) {
+    amountInput.removeAttribute("readonly");
+    amountInput.focus();
+  }
 </script>
 
 </body>
