@@ -34,6 +34,8 @@
       height: 100%;
       background-color: var(--bg-color);
       color: var(--text-main);
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-y: none;
     }
 
     body {
@@ -81,33 +83,33 @@
     .header {
       background: linear-gradient(135deg, var(--plx-blue) 0%, var(--plx-dark) 100%);
       color: #ffffff;
-      padding: 12px 16px;
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 4px solid var(--plx-orange);
+      border-bottom: 3px solid var(--plx-orange);
       flex-shrink: 0;
     }
 
     .header-title h1 {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       letter-spacing: 0.3px;
       text-transform: uppercase;
     }
 
     .header-title p {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #dbeafe;
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .sun-btn {
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.35);
       color: #ffffff;
-      padding: 7px 11px;
-      border-radius: 10px;
+      padding: 6px 10px;
+      border-radius: 9px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -131,7 +133,7 @@
     .tab-btn {
       border: none;
       background: transparent;
-      padding: 11px 8px;
+      padding: 10px 8px;
       font-size: 14px;
       font-weight: 700;
       color: var(--text-muted);
@@ -152,7 +154,7 @@
 
     /* Khu vực nhập tiền */
     .amount-section {
-      padding: 12px 16px;
+      padding: 10px 14px;
       background: #f8fafc;
       border-bottom: 1px dashed var(--border-color);
       flex-shrink: 0;
@@ -161,7 +163,7 @@
     .input-row {
       display: flex;
       align-items: stretch;
-      gap: 8px;
+      gap: 6px;
     }
 
     .input-wrapper {
@@ -172,14 +174,14 @@
 
     .input-wrapper input {
       width: 100%;
-      height: 48px;
-      padding: 0 12px;
-      font-size: 22px;
+      height: 44px;
+      padding: 0 11px;
+      font-size: 21px;
       font-weight: 800;
       color: var(--plx-blue);
       background: #ffffff;
       border: 2px solid var(--border-color);
-      border-radius: 12px;
+      border-radius: 11px;
       outline: none;
       appearance: none;
       -webkit-appearance: none;
@@ -200,9 +202,9 @@
     .save-clear-btn {
       background: #e2e8f0;
       border: none;
-      border-radius: 12px;
-      padding: 0 13px;
-      font-size: 13.5px;
+      border-radius: 11px;
+      padding: 0 12px;
+      font-size: 13px;
       font-weight: 800;
       color: #334155;
       cursor: pointer;
@@ -211,6 +213,7 @@
       align-items: center;
       justify-content: center;
       transition: background 0.15s ease, transform 0.08s ease;
+      flex-shrink: 0;
     }
 
     .save-clear-btn.has-amount {
@@ -226,13 +229,14 @@
     .clear-only-btn {
       background: #f1f5f9;
       border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 0 11px;
+      border-radius: 11px;
+      padding: 0 10px;
       font-size: 12.5px;
       font-weight: 700;
       color: var(--text-muted);
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .clear-only-btn:active {
@@ -241,14 +245,18 @@
 
     .note-input {
       width: 100%;
-      margin-top: 8px;
-      padding: 7px 11px;
-      font-size: 12.5px;
+      margin-top: 7px;
+      padding: 6px 10px;
+      font-size: 16px;
       border: 1px solid var(--border-color);
       border-radius: 9px;
       background: #ffffff;
       color: var(--text-main);
       outline: none;
+    }
+
+    .note-input::placeholder {
+      font-size: 12.5px;
     }
 
     .note-input:focus {
@@ -259,14 +267,14 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .pill {
       background: #ffffff;
       border: 1px solid var(--border-color);
       border-radius: 9px;
-      padding: 9px 0;
+      padding: 8px 0;
       font-size: 13.5px;
       font-weight: 700;
       color: var(--plx-dark);
@@ -281,7 +289,7 @@
 
     /* Khu vực QR chính */
     .qr-section {
-      padding: 16px;
+      padding: 12px 14px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -290,17 +298,17 @@
     }
 
     .qr-frame {
-      padding: 12px;
+      padding: 10px;
       background: #ffffff;
       border: 3px solid var(--plx-orange);
-      border-radius: 18px;
+      border-radius: 16px;
       box-shadow: 0 6px 18px rgba(243, 112, 33, 0.14);
     }
 
     body.sunlight-mode .qr-frame {
       border-color: #000000;
       box-shadow: none;
-      padding: 14px;
+      padding: 12px;
     }
 
     #qrcode {
@@ -311,13 +319,13 @@
 
     #qrcode img, #qrcode canvas {
       display: block;
-      width: min(58vw, 230px) !important;
-      height: min(58vw, 230px) !important;
+      width: min(56vw, 220px) !important;
+      height: min(56vw, 220px) !important;
     }
 
     .amount-badge {
-      margin-top: 12px;
-      font-size: 25px;
+      margin-top: 10px;
+      font-size: 24px;
       font-weight: 800;
       color: #dc2626;
       letter-spacing: -0.3px;
@@ -325,7 +333,7 @@
     }
 
     .amount-badge.static-mode {
-      font-size: 16px;
+      font-size: 15px;
       color: var(--plx-blue);
       text-transform: uppercase;
     }
@@ -333,11 +341,11 @@
     /* Thông tin tài khoản */
     .info-box {
       width: 100%;
-      margin-top: 14px;
+      margin-top: 12px;
       background: #f1f5f9;
       border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12.5px;
+      padding: 9px 11px;
+      font-size: 12px;
       border: 1px solid #e2e8f0;
     }
 
@@ -346,13 +354,13 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
-      padding: 3px 0;
+      padding: 2px 0;
     }
 
     .info-line + .info-line {
       border-top: 1px solid #e2e8f0;
       margin-top: 4px;
-      padding-top: 5px;
+      padding-top: 4px;
     }
 
     .info-label {
@@ -369,10 +377,10 @@
 
     /* Tab Thống kê */
     .stats-section {
-      padding: 14px 16px 20px;
+      padding: 12px 14px calc(20px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       flex: 1;
     }
 
@@ -420,7 +428,7 @@
       background: #f8fafc;
       border: 1px solid var(--border-color);
       border-radius: 12px;
-      padding: 12px 10px;
+      padding: 10px 8px;
       text-align: center;
     }
 
@@ -430,16 +438,16 @@
     }
 
     .summary-label {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--text-muted);
     }
 
     .summary-val {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--plx-blue);
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .summary-card.total .summary-val {
@@ -485,8 +493,9 @@
       border-radius: 12px;
       overflow: hidden;
       background: #ffffff;
-      max-height: 360px;
+      max-height: 46dvh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .tx-item {
@@ -524,7 +533,7 @@
     .tx-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
@@ -539,7 +548,7 @@
       border: 1px solid #fecaca;
       color: var(--danger);
       border-radius: 8px;
-      padding: 4px 8px;
+      padding: 5px 9px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -555,7 +564,7 @@
     /* Toast thông báo */
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       background: rgba(15, 23, 42, 0.94);
@@ -577,7 +586,7 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Custom Numeric Keypad (chỉ hiển thị trên Mobile/Tablet) */
+    /* Custom Numeric Keypad */
     .numpad-backdrop {
       position: fixed;
       inset: 0;
@@ -620,15 +629,15 @@
     .numpad-grid {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr 1.08fr;
-      grid-template-rows: repeat(4, 56px);
+      grid-template-rows: repeat(4, 54px);
       gap: 8px;
     }
 
     .np-key {
       background: #ffffff;
       border: none;
-      border-radius: 16px;
-      font-size: 1.55rem;
+      border-radius: 15px;
+      font-size: 1.5rem;
       font-weight: 500;
       color: #0f172a;
       display: flex;
@@ -656,7 +665,7 @@
       grid-row: 3 / span 2;
       background: #004a99;
       color: #ffffff;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 600;
     }
 
@@ -665,7 +674,7 @@
     }
 
     .np-key.np-000 {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
     }
 
     .np-key.np-dot {
@@ -673,6 +682,78 @@
       font-weight: 700;
       opacity: 0.35;
       pointer-events: none;
+    }
+
+    /* Tối ưu riêng cho màn hình dọc iPhone 14 (390x844, trừ thanh địa chỉ Chrome còn ~660-720px) */
+    @media (max-width: 430px) {
+      .app-container {
+        height: 100dvh;
+        min-height: 100dvh;
+        max-height: 100dvh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .header {
+        padding: 8px 12px;
+      }
+      .header-title h1 {
+        font-size: 14.5px;
+      }
+      .tab-btn {
+        padding: 8px 6px;
+        font-size: 13.5px;
+      }
+      .amount-section {
+        padding: 8px 12px;
+      }
+      .input-wrapper input {
+        height: 40px;
+        font-size: 19px;
+      }
+      .note-input {
+        margin-top: 6px;
+        padding: 5px 10px;
+        font-size: 16px;
+      }
+      .quick-pills {
+        margin-top: 6px;
+        gap: 5px;
+      }
+      .pill {
+        padding: 7px 0;
+        font-size: 13px;
+      }
+      .qr-section {
+        padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+        justify-content: space-between;
+      }
+      .qr-frame {
+        padding: 8px;
+      }
+      #qrcode img, #qrcode canvas {
+        width: min(56vw, 225px) !important;
+        height: min(56vw, 225px) !important;
+      }
+      .amount-badge {
+        margin-top: 6px;
+        font-size: 21px;
+      }
+      .amount-badge.static-mode {
+        font-size: 14px;
+      }
+      .info-box {
+        margin-top: 8px;
+        padding: 8px 10px;
+        font-size: 11.5px;
+      }
+      .save-clear-btn {
+        padding: 0 10px;
+        font-size: 12.5px;
+      }
+      .clear-only-btn {
+        padding: 0 9px;
+        font-size: 12px;
+      }
     }
   </style>
 </head>
@@ -684,7 +765,7 @@
       <h1>PETROLIMEX KHÁNH HÒA</h1>
       <p>CHXD Số 42 • VietQR HDBank</p>
     </div>
-    <button class="sun-btn" id="sunBtn" onclick="toggleSunlight()">☀ Ngoài trời</button>
+    <button type="button" class="sun-btn" id="sunBtn" onclick="toggleSunlight()">☀ Ngoài trời</button>
   </div>
 
   <!-- 2 Tab điều hướng -->
@@ -749,7 +830,7 @@
         </div>
         <div class="info-line">
           <span class="info-label">Nội dung:</span>
-          <span class="info-value" style="font-size: 11.5px;">MID 004400680000018 PLX KHANHHOA CH 42 CK thanh toan</span>
+          <span class="info-value" style="font-size: 11px;">MID 004400680000018 PLX KHANHHOA CH 42 CK thanh toan</span>
         </div>
       </div>
     </div>
@@ -794,7 +875,7 @@
     <button type="button" class="np-key" onclick="npPress('2')">2</button>
     <button type="button" class="np-key" onclick="npPress('3')">3</button>
     <button type="button" class="np-key np-del" onclick="npBackspace()" aria-label="Xóa">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
         <line x1="18" y1="9" x2="12" y2="15"></line>
         <line x1="12" y1="9" x2="18" y2="15"></line>
