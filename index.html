@@ -18,6 +18,8 @@
       --text-main: #111827;
       --text-muted: #4b5563;
       --border-color: #cbd5e1;
+      --success: #16a34a;
+      --danger: #dc2626;
     }
 
     * {
@@ -117,6 +119,37 @@
       border-color: var(--plx-orange);
     }
 
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 11px 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--card-bg);
+      color: var(--plx-blue);
+      border-bottom-color: var(--plx-orange);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
     /* Khu vực nhập tiền */
     .amount-section {
       padding: 12px 16px;
@@ -125,15 +158,22 @@
       flex-shrink: 0;
     }
 
+    .input-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
     .input-wrapper {
       position: relative;
-      width: 100%;
+      flex: 1;
+      min-width: 0;
     }
 
     .input-wrapper input {
       width: 100%;
       height: 48px;
-      padding: 0 64px 0 14px;
+      padding: 0 12px;
       font-size: 22px;
       font-weight: 800;
       color: var(--plx-blue);
@@ -152,28 +192,67 @@
     }
 
     .input-wrapper input::placeholder {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
       color: #94a3b8;
     }
 
-    .clear-btn {
-      position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
+    .save-clear-btn {
       background: #e2e8f0;
       border: none;
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 13px;
-      font-weight: 700;
+      border-radius: 12px;
+      padding: 0 13px;
+      font-size: 13.5px;
+      font-weight: 800;
       color: #334155;
       cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, transform 0.08s ease;
     }
 
-    .clear-btn:active {
-      background: #cbd5e1;
+    .save-clear-btn.has-amount {
+      background: var(--success);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(22, 163, 74, 0.25);
+    }
+
+    .save-clear-btn:active {
+      transform: scale(0.96);
+    }
+
+    .clear-only-btn {
+      background: #f1f5f9;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .clear-only-btn:active {
+      background: #e2e8f0;
+    }
+
+    .note-input {
+      width: 100%;
+      margin-top: 8px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      background: #ffffff;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .note-input:focus {
+      border-color: var(--plx-blue);
     }
 
     .quick-pills {
@@ -288,6 +367,216 @@
       word-break: break-word;
     }
 
+    /* Tab Thống kê */
+    .stats-section {
+      padding: 14px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .date-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .date-nav-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--plx-blue);
+      cursor: pointer;
+    }
+
+    .date-nav-btn:active {
+      background: #e2e8f0;
+    }
+
+    .date-display {
+      flex: 1;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--plx-blue);
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 10px;
+    }
+
+    .summary-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .summary-card.total {
+      background: #fff7ed;
+      border-color: var(--plx-orange);
+    }
+
+    .summary-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .summary-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--plx-blue);
+      margin-top: 4px;
+    }
+
+    .summary-card.total .summary-val {
+      color: #dc2626;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-action {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy {
+      background: var(--plx-blue);
+      color: #ffffff;
+    }
+
+    .btn-copy:active {
+      background: var(--plx-dark);
+    }
+
+    .btn-wipe {
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .btn-wipe:active {
+      background: #fee2e2;
+    }
+
+    .tx-list {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      gap: 8px;
+    }
+
+    .tx-item:last-child {
+      border-bottom: none;
+    }
+
+    .tx-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .tx-time {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .tx-note {
+      font-size: 12px;
+      color: var(--plx-blue);
+      word-break: break-word;
+    }
+
+    .tx-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .tx-amount {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .tx-del {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    /* Toast thông báo */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(15, 23, 42, 0.94);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 10000;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     /* Custom Numeric Keypad (chỉ hiển thị trên Mobile/Tablet) */
     .numpad-backdrop {
       position: fixed;
@@ -398,54 +687,104 @@
     <button class="sun-btn" id="sunBtn" onclick="toggleSunlight()">☀ Ngoài trời</button>
   </div>
 
-  <div class="amount-section">
-    <div class="input-wrapper">
+  <!-- 2 Tab điều hướng -->
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="tabQrBtn" onclick="switchTab('qr')">Tạo QR</button>
+    <button type="button" class="tab-btn" id="tabStatsBtn" onclick="switchTab('stats')">Thống kê (0)</button>
+  </div>
+
+  <!-- TAB 1: TẠO QR -->
+  <div id="tabQrContent" style="display: flex; flex-direction: column; flex: 1;">
+    <div class="amount-section">
+      <div class="input-row">
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="amountInput"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="6"
+            placeholder="VD: 1500 = 1.500.000đ"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          />
+        </div>
+        <button type="button" class="save-clear-btn" id="saveClearBtn" onclick="handleSaveAndClear()">Xóa</button>
+        <button type="button" class="clear-only-btn hidden" id="clearOnlyBtn" onclick="clearAmountOnly()" title="Chỉ xóa số, không lưu">Bỏ</button>
+      </div>
+
       <input
         type="text"
-        id="amountInput"
-        inputmode="numeric"
-        pattern="[0-9]*"
-        maxlength="6"
-        placeholder="Nhập số tiền (VD: 1500 = 1.500.000đ)"
+        id="noteInput"
+        class="note-input"
+        placeholder="Ghi chú nhanh (biển số, khách quen... tùy chọn)"
         autocomplete="off"
-        autocorrect="off"
-        spellcheck="false"
       />
-      <button class="clear-btn" onclick="clearAmount()">Xóa</button>
+
+      <div class="quick-pills" id="quickPills">
+        <button type="button" class="pill" onclick="selectQuick(30, this)">30k</button>
+        <button type="button" class="pill" onclick="selectQuick(50, this)">50k</button>
+        <button type="button" class="pill" onclick="selectQuick(100, this)">100k</button>
+        <button type="button" class="pill" onclick="selectQuick(200, this)">200k</button>
+        <button type="button" class="pill" onclick="selectQuick(500, this)">500k</button>
+      </div>
     </div>
 
-    <div class="quick-pills" id="quickPills">
-      <button class="pill" onclick="selectQuick(30, this)">30k</button>
-      <button class="pill" onclick="selectQuick(50, this)">50k</button>
-      <button class="pill" onclick="selectQuick(100, this)">100k</button>
-      <button class="pill" onclick="selectQuick(200, this)">200k</button>
-      <button class="pill" onclick="selectQuick(500, this)">500k</button>
+    <div class="qr-section">
+      <div class="qr-frame">
+        <div id="qrcode"></div>
+      </div>
+
+      <div class="amount-badge static-mode" id="amountBadge">QUÉT MÃ THANH TOÁN</div>
+
+      <div class="info-box">
+        <div class="info-line">
+          <span class="info-label">Người nhận:</span>
+          <span class="info-value">PETROLIMEX KHANH HOA-CH 42</span>
+        </div>
+        <div class="info-line">
+          <span class="info-label">STK QR (HDBank):</span>
+          <span class="info-value">VPLX04400059</span>
+        </div>
+        <div class="info-line">
+          <span class="info-label">Nội dung:</span>
+          <span class="info-value" style="font-size: 11.5px;">MID 004400680000018 PLX KHANHHOA CH 42 CK thanh toan</span>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="qr-section">
-    <div class="qr-frame">
-      <div id="qrcode"></div>
+  <!-- TAB 2: THỐNG KÊ -->
+  <div id="tabStatsContent" class="stats-section hidden">
+    <div class="date-nav">
+      <button type="button" class="date-nav-btn" onclick="changeStatsDate(-1)">&lt;</button>
+      <div class="date-display" id="dateDisplay">27/12/2026</div>
+      <button type="button" class="date-nav-btn" onclick="changeStatsDate(1)">&gt;</button>
     </div>
 
-    <div class="amount-badge static-mode" id="amountBadge">QUÉT MÃ THANH TOÁN</div>
-
-    <div class="info-box">
-      <div class="info-line">
-        <span class="info-label">Người nhận:</span>
-        <span class="info-value">PETROLIMEX KHANH HOA-CH 42</span>
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-label">Số lượt giao dịch</div>
+        <div class="summary-val" id="statsCount">0</div>
       </div>
-      <div class="info-line">
-        <span class="info-label">STK QR (HDBank):</span>
-        <span class="info-value">VPLX04400059</span>
-      </div>
-      <div class="info-line">
-        <span class="info-label">Nội dung:</span>
-        <span class="info-value" style="font-size: 11.5px;">MID 004400680000018 PLX KHANHHOA CH 42 CK thanh toan</span>
+      <div class="summary-card total">
+        <div class="summary-label">Tổng tiền</div>
+        <div class="summary-val" id="statsTotal">0 VND</div>
       </div>
     </div>
+
+    <div class="action-row">
+      <button type="button" class="btn-action btn-copy" onclick="copyReport()">Sao chép báo cáo</button>
+      <button type="button" class="btn-action btn-wipe" onclick="wipeCurrentDay()">Xóa ngày này</button>
+    </div>
+
+    <div class="tx-list" id="txList"></div>
   </div>
 </div>
+
+<!-- Toast thông báo -->
+<div class="toast" id="toast"></div>
 
 <!-- Bàn phím số tùy chỉnh (chỉ kích hoạt trên điện thoại/tablet) -->
 <div class="numpad-backdrop" id="numpadBackdrop" onclick="closeNumpad()"></div>
@@ -485,11 +824,183 @@
   };
 
   const MAX_DIGITS = 6; // Tối đa 6 chữ số (999999 => 999.999.000 VND)
+  const STORAGE_KEY = "plx_ch42_qr_transactions_v1";
+
   const amountInput = document.getElementById("amountInput");
+  const noteInput = document.getElementById("noteInput");
+  const saveClearBtn = document.getElementById("saveClearBtn");
+  const clearOnlyBtn = document.getElementById("clearOnlyBtn");
   const amountBadge = document.getElementById("amountBadge");
   const qrContainer = document.getElementById("qrcode");
   const numpadSheet = document.getElementById("numpadSheet");
   const numpadBackdrop = document.getElementById("numpadBackdrop");
+  const tabQrBtn = document.getElementById("tabQrBtn");
+  const tabStatsBtn = document.getElementById("tabStatsBtn");
+  const tabQrContent = document.getElementById("tabQrContent");
+  const tabStatsContent = document.getElementById("tabStatsContent");
+  const dateDisplay = document.getElementById("dateDisplay");
+  const statsCount = document.getElementById("statsCount");
+  const statsTotal = document.getElementById("statsTotal");
+  const txList = document.getElementById("txList");
+  const toastEl = document.getElementById("toast");
+
+  let selectedStatsDate = new Date();
+  let toastTimer = null;
+
+  function formatDateKey(dateObj) {
+    const d = String(dateObj.getDate()).padStart(2, "0");
+    const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+    const y = dateObj.getFullYear();
+    return `${d}/${m}/${y}`;
+  }
+
+  function formatTime(dateObj) {
+    const h = String(dateObj.getHours()).padStart(2, "0");
+    const m = String(dateObj.getMinutes()).padStart(2, "0");
+    return `${h}:${m}`;
+  }
+
+  function formatMoney(num) {
+    return Number(num || 0).toLocaleString("vi-VN");
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+  }
+
+  function loadAllData() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveAllData(data) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
+
+  function updateTabBadge() {
+    const todayKey = formatDateKey(new Date());
+    const allData = loadAllData();
+    const count = (allData[todayKey] || []).length;
+    tabStatsBtn.textContent = `Thống kê (${count})`;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function switchTab(tab) {
+    closeNumpad();
+    if (tab === "qr") {
+      tabQrBtn.classList.add("active");
+      tabStatsBtn.classList.remove("active");
+      tabQrContent.classList.remove("hidden");
+      tabStatsContent.classList.add("hidden");
+    } else {
+      tabStatsBtn.classList.add("active");
+      tabQrBtn.classList.remove("active");
+      tabStatsContent.classList.remove("hidden");
+      tabQrContent.classList.add("hidden");
+      renderStats();
+    }
+  }
+
+  function changeStatsDate(deltaDays) {
+    selectedStatsDate.setDate(selectedStatsDate.getDate() + deltaDays);
+    renderStats();
+  }
+
+  function renderStats() {
+    const key = formatDateKey(selectedStatsDate);
+    dateDisplay.textContent = key;
+
+    const allData = loadAllData();
+    const list = allData[key] || [];
+    const total = list.reduce((sum, item) => sum + item.amount, 0);
+
+    statsCount.textContent = list.length;
+    statsTotal.textContent = `${formatMoney(total)} VND`;
+
+    if (list.length === 0) {
+      txList.innerHTML = `<div class="empty-state">Chưa có giao dịch nào trong ngày ${key}</div>`;
+      return;
+    }
+
+    txList.innerHTML = list.map((item) => `
+      <div class="tx-item">
+        <div class="tx-left">
+          <div class="tx-time">${item.time}</div>
+          ${item.note ? `<div class="tx-note">${escapeHtml(item.note)}</div>` : ""}
+        </div>
+        <div class="tx-right">
+          <div class="tx-amount">${formatMoney(item.amount)} đ</div>
+          <button type="button" class="tx-del" onclick="deleteTx('${key}', '${item.id}')">Xóa</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function deleteTx(dateKey, id) {
+    const allData = loadAllData();
+    if (!allData[dateKey]) return;
+    allData[dateKey] = allData[dateKey].filter((item) => item.id !== id);
+    saveAllData(allData);
+    updateTabBadge();
+    renderStats();
+    showToast("Đã xóa giao dịch");
+  }
+
+  async function copyReport() {
+    const key = formatDateKey(selectedStatsDate);
+    const list = loadAllData()[key] || [];
+    if (list.length === 0) {
+      showToast("Không có dữ liệu để sao chép");
+      return;
+    }
+    const total = list.reduce((sum, item) => sum + item.amount, 0);
+    const lines = [`QR ${key}`];
+    [...list].reverse().forEach((item) => {
+      const notePart = item.note ? ` (${item.note})` : "";
+      lines.push(`${item.time} - ${formatMoney(item.amount)}${notePart}`);
+    });
+    lines.push(`Tổng (${list.length} GD): ${formatMoney(total)}`);
+    const reportText = lines.join("\n");
+
+    try {
+      await navigator.clipboard.writeText(reportText);
+      showToast("Đã sao chép báo cáo");
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = reportText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("Đã sao chép báo cáo");
+    }
+  }
+
+  function wipeCurrentDay() {
+    const key = formatDateKey(selectedStatsDate);
+    const allData = loadAllData();
+    if (!allData[key] || allData[key].length === 0) return;
+    if (confirm(`Xóa toàn bộ giao dịch ngày ${key}?`)) {
+      delete allData[key];
+      saveAllData(allData);
+      updateTabBadge();
+      renderStats();
+      showToast(`Đã xóa dữ liệu ngày ${key}`);
+    }
+  }
 
   // Nhận diện thiết bị cảm ứng / di động
   function isTouchDevice() {
@@ -630,9 +1141,15 @@
     if (amountVND > 0) {
       amountBadge.textContent = amountVND.toLocaleString("vi-VN") + " VND";
       amountBadge.classList.remove("static-mode");
+      saveClearBtn.textContent = `✓ [${amountVND.toLocaleString("vi-VN")}]`;
+      saveClearBtn.classList.add("has-amount");
+      clearOnlyBtn.classList.remove("hidden");
     } else {
       amountBadge.textContent = "QUÉT MÃ THANH TOÁN";
       amountBadge.classList.add("static-mode");
+      saveClearBtn.textContent = "Xóa";
+      saveClearBtn.classList.remove("has-amount");
+      clearOnlyBtn.classList.add("hidden");
     }
   }
 
@@ -655,9 +1172,40 @@
     renderQR(kAmount * 1000);
   }
 
-  function clearAmount() {
+  function handleSaveAndClear() {
+    const amountVND = parseAmount(amountInput.value.replace(/\D/g, ""));
+    if (amountVND > 0) {
+      const now = new Date();
+      const key = formatDateKey(now);
+      const allData = loadAllData();
+      if (!allData[key]) allData[key] = [];
+
+      allData[key].unshift({
+        id: `${now.getTime()}-${Math.random().toString(36).slice(2, 6)}`,
+        time: formatTime(now),
+        amount: amountVND,
+        note: noteInput.value.trim()
+      });
+
+      saveAllData(allData);
+      updateTabBadge();
+      showToast(`Đã lưu ${formatMoney(amountVND)}đ`);
+    }
+
     clearActivePills();
     amountInput.value = "";
+    noteInput.value = "";
+    renderQR(0);
+    if (!isTouchDevice()) {
+      amountInput.removeAttribute("readonly");
+      amountInput.focus();
+    }
+  }
+
+  function clearAmountOnly() {
+    clearActivePills();
+    amountInput.value = "";
+    noteInput.value = "";
     renderQR(0);
     if (isTouchDevice()) {
       openNumpad();
@@ -675,6 +1223,7 @@
 
   // Khởi tạo: tự động focus ô nhập nếu mở trên máy tính
   renderQR(0);
+  updateTabBadge();
   if (!isTouchDevice()) {
     amountInput.removeAttribute("readonly");
     amountInput.focus();
