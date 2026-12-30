@@ -611,7 +611,7 @@
       border-top-left-radius: 22px;
       border-top-right-radius: 22px;
       box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.18);
-      padding: 10px 10px calc(12px + env(safe-area-inset-bottom, 0px));
+      padding: 8px 10px calc(12px + env(safe-area-inset-bottom, 0px));
       z-index: 9999;
       max-width: 480px;
       margin: 0 auto;
@@ -626,6 +626,48 @@
       transform: translateY(0);
     }
 
+    .numpad-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px 8px;
+      min-height: 34px;
+    }
+
+    .numpad-preview {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .numpad-preview.has-value {
+      font-size: 16px;
+      font-weight: 800;
+      color: #dc2626;
+    }
+
+    .numpad-clear-all {
+      border: none;
+      background: #ffffff;
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      flex-shrink: 0;
+    }
+
+    .numpad-clear-all:active {
+      background: #fee2e2;
+      transform: scale(0.96);
+    }
+
     .numpad-grid {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr 1.08fr;
@@ -638,7 +680,7 @@
       border: none;
       border-radius: 15px;
       font-size: 1.5rem;
-      font-weight: 500;
+      font-weight: 600;
       color: #0f172a;
       display: flex;
       align-items: center;
@@ -646,6 +688,7 @@
       cursor: pointer;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
       transition: transform 0.06s ease, background 0.1s ease;
+      touch-action: manipulation;
     }
 
     .np-key:active {
@@ -660,28 +703,33 @@
       color: #0f172a;
     }
 
+    .np-key.np-del:active {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
     .np-key.np-done {
       grid-column: 4;
       grid-row: 3 / span 2;
       background: #004a99;
       color: #ffffff;
       font-size: 1.2rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .np-key.np-done:active {
       background: #003570;
     }
 
-    .np-key.np-000 {
-      font-size: 1.3rem;
+    .np-key.np-fast {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--plx-blue);
+      background: #eff6ff;
     }
 
-    .np-key.np-dot {
-      font-size: 1.8rem;
-      font-weight: 700;
-      opacity: 0.35;
-      pointer-events: none;
+    .np-key.np-fast:active {
+      background: #bfdbfe;
     }
 
     /* Tối ưu riêng cho màn hình dọc iPhone 14 (390x844, trừ thanh địa chỉ Chrome còn ~660-720px) */
@@ -870,11 +918,15 @@
 <!-- Bàn phím số tùy chỉnh (chỉ kích hoạt trên điện thoại/tablet) -->
 <div class="numpad-backdrop" id="numpadBackdrop" onclick="closeNumpad()"></div>
 <div class="numpad-sheet" id="numpadSheet" role="dialog" aria-label="Bàn phím nhập số">
+  <div class="numpad-header">
+    <div class="numpad-preview" id="numpadPreview">Nhập số tiền (nghìn đồng)</div>
+    <button type="button" class="numpad-clear-all hidden" id="numpadClearAll" onclick="npClearAll()">Xóa hết</button>
+  </div>
   <div class="numpad-grid">
     <button type="button" class="np-key" onclick="npPress('1')">1</button>
     <button type="button" class="np-key" onclick="npPress('2')">2</button>
     <button type="button" class="np-key" onclick="npPress('3')">3</button>
-    <button type="button" class="np-key np-del" onclick="npBackspace()" aria-label="Xóa">
+    <button type="button" class="np-key np-del" id="npDelBtn" onclick="npBackspace()" aria-label="Xóa (giữ để xóa hết)">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
         <line x1="18" y1="9" x2="12" y2="15"></line>
@@ -891,9 +943,9 @@
     <button type="button" class="np-key" onclick="npPress('9')">9</button>
     <button type="button" class="np-key np-done" onclick="closeNumpad()">Xong</button>
 
-    <button type="button" class="np-key np-000" onclick="npPress('000')">000</button>
+    <button type="button" class="np-key np-fast" onclick="npPress('000')">000</button>
     <button type="button" class="np-key" onclick="npPress('0')">0</button>
-    <button type="button" class="np-key np-dot" aria-hidden="true">.</button>
+    <button type="button" class="np-key np-fast" onclick="npPress('00')">00</button>
   </div>
 </div>
 
@@ -915,6 +967,9 @@
   const qrContainer = document.getElementById("qrcode");
   const numpadSheet = document.getElementById("numpadSheet");
   const numpadBackdrop = document.getElementById("numpadBackdrop");
+  const numpadPreview = document.getElementById("numpadPreview");
+  const numpadClearAll = document.getElementById("numpadClearAll");
+  const npDelBtn = document.getElementById("npDelBtn");
   const tabQrBtn = document.getElementById("tabQrBtn");
   const tabStatsBtn = document.getElementById("tabStatsBtn");
   const tabQrContent = document.getElementById("tabQrContent");
@@ -927,6 +982,14 @@
 
   let selectedStatsDate = new Date();
   let toastTimer = null;
+  let delHoldTimer = null;
+  let delHoldTriggered = false;
+
+  function vibrateKey(ms = 8) {
+    if (navigator.vibrate) {
+      try { navigator.vibrate(ms); } catch (e) {}
+    }
+  }
 
   function formatDateKey(dateObj) {
     const d = String(dateObj.getDate()).padStart(2, "0");
@@ -1118,6 +1181,26 @@
     }
   });
 
+  noteInput.addEventListener("focus", closeNumpad);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeNumpad();
+  });
+
+  // Giữ phím Xóa để xóa toàn bộ số nhanh
+  npDelBtn.addEventListener("pointerdown", () => {
+    delHoldTriggered = false;
+    clearTimeout(delHoldTimer);
+    delHoldTimer = setTimeout(() => {
+      delHoldTriggered = true;
+      npClearAll();
+    }, 450);
+  });
+
+  ["pointerup", "pointerleave", "pointercancel"].forEach((evt) => {
+    npDelBtn.addEventListener(evt, () => clearTimeout(delHoldTimer));
+  });
+
   // Khóa lăn chuột và chặn phím không phải số trên Desktop
   amountInput.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
 
@@ -1137,8 +1220,7 @@
   // Lọc sạch ký tự không phải số khi gõ trên Desktop hoặc dán (Paste)
   amountInput.addEventListener("input", () => {
     clearActivePills();
-    let digitsOnly = amountInput.value.replace(/\D/g, "").slice(0, MAX_DIGITS);
-    if (digitsOnly === "0") digitsOnly = "";
+    let digitsOnly = amountInput.value.replace(/\D/g, "").replace(/^0+/, "").slice(0, MAX_DIGITS);
     if (amountInput.value !== digitsOnly) {
       amountInput.value = digitsOnly;
     }
@@ -1147,20 +1229,35 @@
 
   function npPress(val) {
     clearActivePills();
-    let cur = amountInput.value.replace(/\D/g, "");
-    if (cur === "0") cur = "";
+    let cur = amountInput.value.replace(/\D/g, "").replace(/^0+/, "");
+    if (!cur && /^0+$/.test(val)) return;
     const next = cur + val;
     if (next.length > MAX_DIGITS) return;
+    vibrateKey(8);
     amountInput.value = next;
     renderQR(parseAmount(next));
   }
 
   function npBackspace() {
+    if (delHoldTriggered) {
+      delHoldTriggered = false;
+      return;
+    }
     clearActivePills();
     const cur = amountInput.value.replace(/\D/g, "");
+    if (!cur) return;
+    vibrateKey(8);
     const next = cur.slice(0, -1);
     amountInput.value = next;
     renderQR(parseAmount(next));
+  }
+
+  function npClearAll() {
+    clearActivePills();
+    if (!amountInput.value) return;
+    vibrateKey(16);
+    amountInput.value = "";
+    renderQR(0);
   }
 
   function formatTLV(tag, value) {
@@ -1220,17 +1317,24 @@
     });
 
     if (amountVND > 0) {
-      amountBadge.textContent = amountVND.toLocaleString("vi-VN") + " VND";
+      const formatted = amountVND.toLocaleString("vi-VN");
+      amountBadge.textContent = formatted + " VND";
       amountBadge.classList.remove("static-mode");
-      saveClearBtn.textContent = `✓ [${amountVND.toLocaleString("vi-VN")}]`;
+      saveClearBtn.textContent = `✓ [${formatted}]`;
       saveClearBtn.classList.add("has-amount");
       clearOnlyBtn.classList.remove("hidden");
+      numpadPreview.textContent = `= ${formatted} VND`;
+      numpadPreview.classList.add("has-value");
+      numpadClearAll.classList.remove("hidden");
     } else {
       amountBadge.textContent = "QUÉT MÃ THANH TOÁN";
       amountBadge.classList.add("static-mode");
       saveClearBtn.textContent = "Xóa";
       saveClearBtn.classList.remove("has-amount");
       clearOnlyBtn.classList.add("hidden");
+      numpadPreview.textContent = "Nhập số tiền (nghìn đồng)";
+      numpadPreview.classList.remove("has-value");
+      numpadClearAll.classList.add("hidden");
     }
   }
 
