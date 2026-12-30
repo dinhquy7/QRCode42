@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#004a99" />
@@ -405,6 +406,14 @@
       font-size: 12px;
       border: 1px solid #e2e8f0;
       flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    a[href^="tel:"],
+    .info-box a {
+      color: inherit !important;
+      text-decoration: none !important;
+      pointer-events: none !important;
     }
 
     body.sunlight-mode .info-box {
@@ -951,11 +960,11 @@
         </div>
         <div class="info-line">
           <span class="info-label">STK QR (HDBank):</span>
-          <span class="info-value">VPLX04400059</span>
+          <span class="info-value"><span style="white-space: nowrap;">VPLX<span>0440</span><span>0059</span></span></span>
         </div>
         <div class="info-line">
           <span class="info-label">Nội dung:</span>
-          <span class="info-value" style="font-size: 11px;">MID 004400680000018 PLX KHANHHOA CH 42 CK thanh toan</span>
+          <span class="info-value" style="font-size: 11px;">MID <span style="white-space: nowrap;">0044<span>0068</span><span>0000018</span></span> PLX KHANHHOA CH 42 CK thanh toan</span>
         </div>
       </div>
     </div>
