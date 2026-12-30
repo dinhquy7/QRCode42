@@ -352,6 +352,26 @@
       justify-content: center;
       margin: auto 0;
       padding: 6px 0;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+    }
+
+    body.numpad-open .qr-section {
+      padding-bottom: calc(278px + env(safe-area-inset-bottom, 0px));
+    }
+
+    body.numpad-open .qr-main {
+      transform: scale(0.78);
+      padding: 0;
+    }
+
+    body.numpad-open .info-box {
+      visibility: hidden;
+      height: 0;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      overflow: hidden;
     }
 
     .qr-frame {
@@ -688,11 +708,11 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Custom Numeric Keypad */
+    /* Custom Numeric Keypad - Đồng bộ tông màu Petrolimex */
     .numpad-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.16);
+      background: rgba(0, 45, 98, 0.08);
       z-index: 9998;
       opacity: 0;
       pointer-events: none;
@@ -709,23 +729,46 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: #e5e9f0;
+      background: linear-gradient(180deg, #edf3fa 0%, #e1eaf5 100%);
+      border-top: 2.5px solid var(--plx-orange);
       border-top-left-radius: 22px;
       border-top-right-radius: 22px;
       box-shadow: none;
-      padding: 10px 10px calc(12px + env(safe-area-inset-bottom, 0px));
+      padding: 8px 10px calc(14px + env(safe-area-inset-bottom, 0px));
       z-index: 9999;
       max-width: 480px;
       margin: 0 auto;
-      transform: translateY(calc(100% + 48px));
+      transform: translateY(calc(100% + 72px));
       visibility: hidden;
       pointer-events: none;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.22s;
       touch-action: manipulation;
     }
 
+    .numpad-sheet::before {
+      content: "";
+      display: block;
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(0, 74, 153, 0.22);
+      margin: 0 auto 8px;
+    }
+
+    /* Phần nền nối dài xuống sát mép dưới Home Indicator, tránh lộ vệt trắng trên iOS standalone */
+    .numpad-sheet::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% - 1px);
+      height: 68px;
+      background: #e1eaf5;
+      pointer-events: none;
+    }
+
     .numpad-sheet.open {
-      box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 -10px 28px rgba(0, 45, 98, 0.14);
       transform: translateY(0);
       visibility: visible;
       pointer-events: auto;
@@ -741,56 +784,64 @@
 
     .np-key {
       background: #ffffff;
-      border: none;
-      border-radius: 15px;
+      border: 1px solid rgba(0, 74, 153, 0.10);
+      border-radius: 14px;
       font-size: 1.5rem;
-      font-weight: 600;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
-      color: #0f172a;
+      color: var(--plx-dark);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-      transition: transform 0.06s ease, background 0.1s ease;
+      box-shadow: 0 2px 0 rgba(0, 45, 98, 0.10), 0 1px 2px rgba(0, 45, 98, 0.06);
+      transition: transform 0.06s ease, background 0.1s ease, box-shadow 0.06s ease;
       touch-action: manipulation;
     }
 
     .np-key:active {
       background: #dbeafe;
-      transform: scale(0.96);
+      transform: translateY(1px) scale(0.97);
+      box-shadow: 0 1px 0 rgba(0, 45, 98, 0.10);
     }
 
     .np-key.np-del {
       grid-column: 4;
       grid-row: 1 / span 2;
-      background: #ffffff;
-      color: #0f172a;
+      background: #f8fafc;
+      color: #475569;
+      border-color: rgba(0, 74, 153, 0.14);
     }
 
     .np-key.np-del:active {
       background: #fee2e2;
       color: var(--danger);
+      border-color: #fecaca;
     }
 
     .np-key.np-done {
       grid-column: 4;
       grid-row: 3 / span 2;
-      background: #004a99;
+      background: linear-gradient(135deg, var(--plx-blue) 0%, var(--plx-dark) 100%);
+      border: none;
       color: #ffffff;
-      font-size: 1.2rem;
-      font-weight: 700;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      box-shadow: 0 3px 10px rgba(0, 74, 153, 0.28);
     }
 
     .np-key.np-done:active {
-      background: #003570;
+      background: var(--plx-dark);
+      box-shadow: 0 1px 4px rgba(0, 45, 98, 0.25);
     }
 
     .np-key.np-fast {
       font-size: 1.25rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--plx-blue);
-      background: #eff6ff;
+      background: #dbeafe;
+      border-color: #93c5fd;
     }
 
     .np-key.np-fast:active {
@@ -929,6 +980,12 @@
       .numpad-grid {
         grid-template-rows: repeat(4, 48px);
         gap: 7px;
+      }
+      body.numpad-open .qr-section {
+        padding-bottom: calc(250px + env(safe-area-inset-bottom, 0px));
+      }
+      body.numpad-open .qr-main {
+        transform: scale(0.76);
       }
     }
 
@@ -1320,12 +1377,14 @@
   }
 
   function openNumpad() {
+    document.body.classList.add("numpad-open");
     amountInput.classList.add("np-active");
     numpadBackdrop.classList.add("open");
     numpadSheet.classList.add("open");
   }
 
   function closeNumpad() {
+    document.body.classList.remove("numpad-open");
     amountInput.classList.remove("np-active");
     numpadBackdrop.classList.remove("open");
     numpadSheet.classList.remove("open");
