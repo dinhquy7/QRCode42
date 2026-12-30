@@ -1348,12 +1348,12 @@
       return;
     }
     const total = list.reduce((sum, item) => sum + item.amount, 0);
-    const lines = [`QR ${key}`];
+    const lines = [`QR ${key}`, ""];
     [...list].reverse().forEach((item) => {
       const notePart = item.note ? ` (${item.note})` : "";
       lines.push(`${item.time} - ${formatMoney(item.amount)}${notePart}`);
     });
-    lines.push(`Tổng (${list.length} GD): ${formatMoney(total)}`);
+    lines.push("", `Tổng (${list.length} GD): ${formatMoney(total)}`);
     const reportText = lines.join("\n");
 
     try {
