@@ -28,6 +28,20 @@
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    input:not([readonly]),
+    textarea {
+      -webkit-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+
+    button {
+      touch-action: manipulation;
     }
 
     html, body {
@@ -35,7 +49,7 @@
       background-color: var(--bg-color);
       color: var(--text-main);
       -webkit-text-size-adjust: 100%;
-      overscroll-behavior-y: none;
+      overscroll-behavior: none;
     }
 
     body {
@@ -87,8 +101,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       border-bottom: 3px solid var(--plx-orange);
       flex-shrink: 0;
+    }
+
+    .header-title {
+      min-width: 0;
     }
 
     .header-title h1 {
@@ -96,24 +115,26 @@
       font-weight: 800;
       letter-spacing: 0.3px;
       text-transform: uppercase;
+      line-height: 1.2;
     }
 
     .header-title p {
       font-size: 11.5px;
       color: #dbeafe;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .sun-btn {
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.35);
       color: #ffffff;
-      padding: 6px 10px;
+      padding: 7px 11px;
       border-radius: 9px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     body.sunlight-mode .sun-btn {
@@ -152,6 +173,14 @@
       display: none !important;
     }
 
+    /* Tab QR Content */
+    .tab-qr-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+
     /* Khu vực nhập tiền */
     .amount-section {
       padding: 10px 14px;
@@ -178,6 +207,7 @@
       padding: 0 11px;
       font-size: 21px;
       font-weight: 800;
+      font-variant-numeric: tabular-nums;
       color: var(--plx-blue);
       background: #ffffff;
       border: 2px solid var(--border-color);
@@ -206,6 +236,7 @@
       padding: 0 12px;
       font-size: 13px;
       font-weight: 800;
+      font-variant-numeric: tabular-nums;
       color: #334155;
       cursor: pointer;
       white-space: nowrap;
@@ -246,7 +277,7 @@
     .note-input {
       width: 100%;
       margin-top: 7px;
-      padding: 6px 10px;
+      padding: 7px 10px;
       font-size: 16px;
       border: 1px solid var(--border-color);
       border-radius: 9px;
@@ -257,6 +288,7 @@
 
     .note-input::placeholder {
       font-size: 12.5px;
+      color: #94a3b8;
     }
 
     .note-input:focus {
@@ -279,6 +311,7 @@
       font-weight: 700;
       color: var(--plx-dark);
       cursor: pointer;
+      transition: background 0.1s ease, color 0.1s ease, transform 0.06s ease;
     }
 
     .pill:active, .pill.active {
@@ -287,14 +320,27 @@
       border-color: var(--plx-orange);
     }
 
+    .pill:active {
+      transform: scale(0.96);
+    }
+
     /* Khu vực QR chính */
     .qr-section {
-      padding: 12px 14px 16px;
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .qr-main {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      flex: 1;
+      margin: auto 0;
+      padding: 6px 0;
     }
 
     .qr-frame {
@@ -307,6 +353,7 @@
 
     body.sunlight-mode .qr-frame {
       border-color: #000000;
+      border-width: 4px;
       box-shadow: none;
       padding: 12px;
     }
@@ -319,34 +366,50 @@
 
     #qrcode img, #qrcode canvas {
       display: block;
-      width: min(56vw, 220px) !important;
-      height: min(56vw, 220px) !important;
+      width: min(60vw, 232px) !important;
+      height: min(60vw, 232px) !important;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
     }
 
     .amount-badge {
-      margin-top: 10px;
-      font-size: 24px;
+      margin-top: 12px;
+      font-size: 25px;
       font-weight: 800;
+      font-variant-numeric: tabular-nums;
       color: #dc2626;
       letter-spacing: -0.3px;
       text-align: center;
+      line-height: 1.2;
     }
 
     .amount-badge.static-mode {
       font-size: 15px;
       color: var(--plx-blue);
       text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    body.sunlight-mode .amount-badge {
+      color: #000000;
     }
 
     /* Thông tin tài khoản */
     .info-box {
       width: 100%;
-      margin-top: 12px;
+      margin-top: auto;
       background: #f1f5f9;
       border-radius: 12px;
       padding: 9px 11px;
       font-size: 12px;
       border: 1px solid #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    body.sunlight-mode .info-box {
+      background: #ffffff;
+      border-color: #000000;
     }
 
     .info-line {
@@ -377,22 +440,24 @@
 
     /* Tab Thống kê */
     .stats-section {
-      padding: 12px 14px calc(20px + env(safe-area-inset-bottom, 0px));
+      padding: 12px 14px calc(16px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
       gap: 10px;
       flex: 1;
+      min-height: 0;
     }
 
     .date-nav {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .date-nav-btn {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border: 1px solid var(--border-color);
       background: #ffffff;
       border-radius: 10px;
@@ -411,17 +476,19 @@
       text-align: center;
       font-size: 15px;
       font-weight: 800;
+      font-variant-numeric: tabular-nums;
       color: var(--plx-blue);
       background: #f8fafc;
       border: 1px solid var(--border-color);
       border-radius: 10px;
-      padding: 9px 10px;
+      padding: 10px;
     }
 
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1.6fr;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .summary-card {
@@ -446,6 +513,7 @@
     .summary-val {
       font-size: 19px;
       font-weight: 800;
+      font-variant-numeric: tabular-nums;
       color: var(--plx-blue);
       margin-top: 3px;
     }
@@ -457,13 +525,14 @@
     .action-row {
       display: flex;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .btn-action {
       flex: 1;
       border: none;
       border-radius: 10px;
-      padding: 10px 8px;
+      padding: 11px 8px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -491,10 +560,10 @@
     .tx-list {
       border: 1px solid var(--border-color);
       border-radius: 12px;
-      overflow: hidden;
-      background: #ffffff;
-      max-height: 46dvh;
       overflow-y: auto;
+      background: #ffffff;
+      flex: 1;
+      min-height: 150px;
       -webkit-overflow-scrolling: touch;
     }
 
@@ -521,6 +590,7 @@
     .tx-time {
       font-size: 13.5px;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
       color: var(--text-muted);
     }
 
@@ -540,6 +610,7 @@
     .tx-amount {
       font-size: 15px;
       font-weight: 800;
+      font-variant-numeric: tabular-nums;
       color: var(--text-main);
     }
 
@@ -548,7 +619,7 @@
       border: 1px solid #fecaca;
       color: var(--danger);
       border-radius: 8px;
-      padding: 5px 9px;
+      padding: 6px 10px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -590,7 +661,7 @@
     .numpad-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.18);
+      background: rgba(15, 23, 42, 0.16);
       z-index: 9998;
       opacity: 0;
       pointer-events: none;
@@ -611,61 +682,17 @@
       border-top-left-radius: 22px;
       border-top-right-radius: 22px;
       box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.18);
-      padding: 8px 10px calc(12px + env(safe-area-inset-bottom, 0px));
+      padding: 10px 10px calc(12px + env(safe-area-inset-bottom, 0px));
       z-index: 9999;
       max-width: 480px;
       margin: 0 auto;
       transform: translateY(105%);
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-      user-select: none;
-      -webkit-user-select: none;
       touch-action: manipulation;
     }
 
     .numpad-sheet.open {
       transform: translateY(0);
-    }
-
-    .numpad-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 2px 4px 8px;
-      min-height: 34px;
-    }
-
-    .numpad-preview {
-      font-size: 13px;
-      font-weight: 600;
-      color: #64748b;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .numpad-preview.has-value {
-      font-size: 16px;
-      font-weight: 800;
-      color: #dc2626;
-    }
-
-    .numpad-clear-all {
-      border: none;
-      background: #ffffff;
-      color: var(--danger);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-      flex-shrink: 0;
-    }
-
-    .numpad-clear-all:active {
-      background: #fee2e2;
-      transform: scale(0.96);
     }
 
     .numpad-grid {
@@ -681,6 +708,7 @@
       border-radius: 15px;
       font-size: 1.5rem;
       font-weight: 600;
+      font-variant-numeric: tabular-nums;
       color: #0f172a;
       display: flex;
       align-items: center;
@@ -732,7 +760,7 @@
       background: #bfdbfe;
     }
 
-    /* Tối ưu riêng cho màn hình dọc iPhone 14 (390x844, trừ thanh địa chỉ Chrome còn ~660-720px) */
+    /* Tối ưu cho màn hình dọc điện thoại (iPhone 14, iPhone SE, Android) */
     @media (max-width: 430px) {
       .app-container {
         height: 100dvh;
@@ -755,42 +783,40 @@
         padding: 8px 12px;
       }
       .input-wrapper input {
-        height: 40px;
-        font-size: 19px;
+        height: 42px;
+        font-size: 20px;
       }
       .note-input {
         margin-top: 6px;
-        padding: 5px 10px;
+        padding: 6px 10px;
         font-size: 16px;
       }
       .quick-pills {
-        margin-top: 6px;
+        margin-top: 7px;
         gap: 5px;
       }
       .pill {
-        padding: 7px 0;
+        padding: 8px 0;
         font-size: 13px;
       }
       .qr-section {
         padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
-        justify-content: space-between;
       }
       .qr-frame {
-        padding: 8px;
+        padding: 9px;
       }
       #qrcode img, #qrcode canvas {
-        width: min(56vw, 225px) !important;
-        height: min(56vw, 225px) !important;
+        width: min(60vw, 232px) !important;
+        height: min(60vw, 232px) !important;
       }
       .amount-badge {
-        margin-top: 6px;
-        font-size: 21px;
+        margin-top: 10px;
+        font-size: 23px;
       }
       .amount-badge.static-mode {
         font-size: 14px;
       }
       .info-box {
-        margin-top: 8px;
         padding: 8px 10px;
         font-size: 11.5px;
       }
@@ -801,6 +827,56 @@
       .clear-only-btn {
         padding: 0 9px;
         font-size: 12px;
+      }
+    }
+
+    /* Tối ưu riêng cho màn hình thấp (iPhone SE / Chrome mobile có thanh địa chỉ cao <= 700px) */
+    @media (max-height: 700px) and (max-width: 480px) {
+      .header {
+        padding: 7px 12px;
+      }
+      .tab-btn {
+        padding: 7px 6px;
+      }
+      .amount-section {
+        padding: 7px 12px;
+      }
+      .input-wrapper input {
+        height: 38px;
+        font-size: 18px;
+      }
+      .note-input {
+        margin-top: 5px;
+        padding: 5px 9px;
+      }
+      .quick-pills {
+        margin-top: 6px;
+      }
+      .pill {
+        padding: 6px 0;
+        font-size: 12.5px;
+      }
+      .qr-main {
+        padding: 2px 0;
+      }
+      .qr-frame {
+        padding: 7px;
+      }
+      #qrcode img, #qrcode canvas {
+        width: min(50vw, 188px) !important;
+        height: min(50vw, 188px) !important;
+      }
+      .amount-badge {
+        margin-top: 7px;
+        font-size: 20px;
+      }
+      .info-box {
+        padding: 7px 10px;
+        font-size: 11px;
+      }
+      .numpad-grid {
+        grid-template-rows: repeat(4, 48px);
+        gap: 7px;
       }
     }
   </style>
@@ -823,7 +899,7 @@
   </div>
 
   <!-- TAB 1: TẠO QR -->
-  <div id="tabQrContent" style="display: flex; flex-direction: column; flex: 1;">
+  <div id="tabQrContent" class="tab-qr-content">
     <div class="amount-section">
       <div class="input-row">
         <div class="input-wrapper">
@@ -861,11 +937,12 @@
     </div>
 
     <div class="qr-section">
-      <div class="qr-frame">
-        <div id="qrcode"></div>
+      <div class="qr-main">
+        <div class="qr-frame">
+          <div id="qrcode"></div>
+        </div>
+        <div class="amount-badge static-mode" id="amountBadge">QUÉT MÃ THANH TOÁN</div>
       </div>
-
-      <div class="amount-badge static-mode" id="amountBadge">QUÉT MÃ THANH TOÁN</div>
 
       <div class="info-box">
         <div class="info-line">
@@ -888,7 +965,7 @@
   <div id="tabStatsContent" class="stats-section hidden">
     <div class="date-nav">
       <button type="button" class="date-nav-btn" onclick="changeStatsDate(-1)">&lt;</button>
-      <div class="date-display" id="dateDisplay">27/12/2026</div>
+      <div class="date-display" id="dateDisplay">--/--/----</div>
       <button type="button" class="date-nav-btn" onclick="changeStatsDate(1)">&gt;</button>
     </div>
 
@@ -918,10 +995,6 @@
 <!-- Bàn phím số tùy chỉnh (chỉ kích hoạt trên điện thoại/tablet) -->
 <div class="numpad-backdrop" id="numpadBackdrop" onclick="closeNumpad()"></div>
 <div class="numpad-sheet" id="numpadSheet" role="dialog" aria-label="Bàn phím nhập số">
-  <div class="numpad-header">
-    <div class="numpad-preview" id="numpadPreview">Nhập số tiền (nghìn đồng)</div>
-    <button type="button" class="numpad-clear-all hidden" id="numpadClearAll" onclick="npClearAll()">Xóa hết</button>
-  </div>
   <div class="numpad-grid">
     <button type="button" class="np-key" onclick="npPress('1')">1</button>
     <button type="button" class="np-key" onclick="npPress('2')">2</button>
@@ -967,8 +1040,6 @@
   const qrContainer = document.getElementById("qrcode");
   const numpadSheet = document.getElementById("numpadSheet");
   const numpadBackdrop = document.getElementById("numpadBackdrop");
-  const numpadPreview = document.getElementById("numpadPreview");
-  const numpadClearAll = document.getElementById("numpadClearAll");
   const npDelBtn = document.getElementById("npDelBtn");
   const tabQrBtn = document.getElementById("tabQrBtn");
   const tabStatsBtn = document.getElementById("tabStatsBtn");
@@ -984,6 +1055,29 @@
   let toastTimer = null;
   let delHoldTimer = null;
   let delHoldTriggered = false;
+
+  // Khóa thao tác giữ để bôi đen / hiện menu Copy trên toàn app (trừ ô nhập liệu đang chỉnh sửa)
+  function isEditableTarget(target) {
+    return target instanceof Element && Boolean(target.closest("input:not([readonly]), textarea"));
+  }
+
+  document.addEventListener("contextmenu", (e) => {
+    if (!isEditableTarget(e.target)) {
+      e.preventDefault();
+    }
+  });
+
+  document.addEventListener("selectstart", (e) => {
+    if (!isEditableTarget(e.target)) {
+      e.preventDefault();
+    }
+  });
+
+  document.addEventListener("copy", (e) => {
+    if (!isEditableTarget(e.target)) {
+      e.preventDefault();
+    }
+  });
 
   function vibrateKey(ms = 8) {
     if (navigator.vibrate) {
@@ -1323,18 +1417,12 @@
       saveClearBtn.textContent = `✓ [${formatted}]`;
       saveClearBtn.classList.add("has-amount");
       clearOnlyBtn.classList.remove("hidden");
-      numpadPreview.textContent = `= ${formatted} VND`;
-      numpadPreview.classList.add("has-value");
-      numpadClearAll.classList.remove("hidden");
     } else {
       amountBadge.textContent = "QUÉT MÃ THANH TOÁN";
       amountBadge.classList.add("static-mode");
       saveClearBtn.textContent = "Xóa";
       saveClearBtn.classList.remove("has-amount");
       clearOnlyBtn.classList.add("hidden");
-      numpadPreview.textContent = "Nhập số tiền (nghìn đồng)";
-      numpadPreview.classList.remove("has-value");
-      numpadClearAll.classList.add("hidden");
     }
   }
 
@@ -1406,10 +1494,14 @@
     document.getElementById("sunBtn").textContent = isSun ? "☾ Mặc định" : "☀ Ngoài trời";
   }
 
-  // Khởi tạo: tự động focus ô nhập nếu mở trên máy tính
+  // Khởi tạo theo loại thiết bị
   renderQR(0);
   updateTabBadge();
-  if (!isTouchDevice()) {
+  dateDisplay.textContent = formatDateKey(selectedStatsDate);
+  if (isTouchDevice()) {
+    amountInput.setAttribute("readonly", "readonly");
+    amountInput.setAttribute("inputmode", "none");
+  } else {
     amountInput.removeAttribute("readonly");
     amountInput.focus();
   }
