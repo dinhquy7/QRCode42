@@ -17,7 +17,7 @@
   <link rel="shortcut icon" href="https://dinhquy7.github.io/QRCode42/favicon-32.png" />
   <link rel="manifest" href="manifest.json" />
   <title>QR Thanh Toán - CHXD 42</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="qrcode.min.js"></script>
   <style>
     :root {
       --plx-blue: #004a99;
@@ -38,6 +38,10 @@
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    .app-container,
+    .numpad-sheet {
       -webkit-user-select: none;
       user-select: none;
       -webkit-touch-callout: none;
@@ -709,21 +713,6 @@
     }
 
     /* Custom Numeric Keypad - Đồng bộ tông màu Petrolimex */
-    .numpad-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 45, 98, 0.05);
-      z-index: 9998;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease;
-    }
-
-    .numpad-backdrop.open {
-      opacity: 1;
-      pointer-events: none;
-    }
-
     .numpad-sheet {
       position: fixed;
       left: 0;
@@ -850,11 +839,18 @@
 
     /* Tối ưu cho màn hình dọc điện thoại & chế độ Add to Home Screen (standalone PWA) */
     @media (max-width: 479px) {
-      html, body {
+      html {
         width: 100%;
         height: 100%;
-        overflow: hidden;
         background-color: #ffffff;
+        transition: background-color 0.18s ease;
+      }
+      body {
+        width: 100%;
+        height: 100%;
+        min-height: 100%;
+        background-color: #ffffff;
+        overscroll-behavior-y: none;
         transition: background-color 0.18s ease;
       }
       html.numpad-open,
@@ -862,17 +858,10 @@
         background-color: #e1eaf5 !important;
       }
       .app-container {
-        position: fixed;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
         width: 100%;
         max-width: 100%;
-        height: auto;
-        min-height: 0;
-        max-height: none;
-        overflow: hidden;
+        height: 100%;
+        min-height: 100%;
         border: none;
         border-radius: 0;
         box-shadow: none;
@@ -1015,8 +1004,8 @@
 
     @media (max-height: 580px) and (max-width: 479px) {
       .app-container {
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
+        height: auto;
+        min-height: 100%;
       }
     }
   </style>
@@ -1134,7 +1123,6 @@
 <div class="toast" id="toast"></div>
 
 <!-- Bàn phím số tùy chỉnh (chỉ kích hoạt trên điện thoại/tablet) -->
-<div class="numpad-backdrop" id="numpadBackdrop" onclick="closeNumpad()"></div>
 <div class="numpad-sheet" id="numpadSheet" role="dialog" aria-label="Bàn phím nhập số">
   <div class="numpad-grid">
     <button type="button" class="np-key" onclick="npPress('1')">1</button>
@@ -1180,7 +1168,6 @@
   const amountBadge = document.getElementById("amountBadge");
   const qrContainer = document.getElementById("qrcode");
   const numpadSheet = document.getElementById("numpadSheet");
-  const numpadBackdrop = document.getElementById("numpadBackdrop");
   const npDelBtn = document.getElementById("npDelBtn");
   const tabQrBtn = document.getElementById("tabQrBtn");
   const tabStatsBtn = document.getElementById("tabStatsBtn");
@@ -1198,18 +1185,18 @@
   let delHoldTriggered = false;
   let numpadSwitchTimer = null;
 
-  // Khóa thao tác giữ để bôi đen / hiện menu Copy trên toàn app (trừ ô nhập liệu đang chỉnh sửa)
+  // Khóa thao tác giữ để Copy trên toàn app (trừ ô nhập liệu đang chỉnh sửa)
+  function getTargetElement(target) {
+    if (target instanceof Element) return target;
+    return target && target.parentElement ? target.parentElement : null;
+  }
+
   function isEditableTarget(target) {
-    return target instanceof Element && Boolean(target.closest("input:not([readonly]), textarea"));
+    const el = getTargetElement(target);
+    return Boolean(el && el.closest("input:not([readonly]), textarea"));
   }
 
   document.addEventListener("contextmenu", (e) => {
-    if (!isEditableTarget(e.target)) {
-      e.preventDefault();
-    }
-  });
-
-  document.addEventListener("selectstart", (e) => {
     if (!isEditableTarget(e.target)) {
       e.preventDefault();
     }
@@ -1391,21 +1378,27 @@
     return (hasTouch && coarsePointer) || mobileUA;
   }
 
+  function resetViewportScroll() {
+    if (window.scrollY !== 0 || window.scrollX !== 0) {
+      window.scrollTo(0, 0);
+    }
+  }
+
   function openNumpad() {
     clearTimeout(numpadSwitchTimer);
+    numpadSwitchTimer = null;
     document.documentElement.classList.add("numpad-open");
     document.body.classList.add("numpad-open");
     amountInput.classList.add("np-active");
-    numpadBackdrop.classList.add("open");
     numpadSheet.classList.add("open");
   }
 
   function closeNumpad() {
     clearTimeout(numpadSwitchTimer);
+    numpadSwitchTimer = null;
     document.documentElement.classList.remove("numpad-open");
     document.body.classList.remove("numpad-open");
     amountInput.classList.remove("np-active");
-    numpadBackdrop.classList.remove("open");
     numpadSheet.classList.remove("open");
   }
 
@@ -1414,17 +1407,18 @@
     const isTouchInteraction = (e.pointerType === "touch" || e.pointerType === "pen") || isTouchDevice();
     if (isTouchInteraction) {
       const wasNoteFocused = document.activeElement === noteInput;
-      e.preventDefault();
       amountInput.setAttribute("readonly", "readonly");
       amountInput.setAttribute("inputmode", "none");
       if (wasNoteFocused) {
         noteInput.blur();
         clearTimeout(numpadSwitchTimer);
         numpadSwitchTimer = setTimeout(() => {
+          numpadSwitchTimer = null;
+          resetViewportScroll();
           if (document.activeElement !== noteInput) {
             openNumpad();
           }
-        }, 160);
+        }, 180);
       } else {
         openNumpad();
       }
@@ -1432,6 +1426,15 @@
       amountInput.removeAttribute("readonly");
       amountInput.setAttribute("inputmode", "numeric");
       closeNumpad();
+    }
+  });
+
+  amountInput.addEventListener("focus", () => {
+    if (isTouchDevice()) {
+      amountInput.blur();
+      if (!numpadSwitchTimer) {
+        openNumpad();
+      }
     }
   });
 
@@ -1446,6 +1449,10 @@
     closeNumpad();
   });
 
+  noteInput.addEventListener("blur", () => {
+    setTimeout(resetViewportScroll, 60);
+  });
+
   noteInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       e.preventDefault();
@@ -1456,15 +1463,26 @@
   // Đóng bàn phím số khi chạm vùng ngoài mà không chặn thao tác lên các nút khác
   document.addEventListener("pointerdown", (e) => {
     if (!numpadSheet.classList.contains("open")) return;
+    const el = getTargetElement(e.target);
     if (
-      e.target.closest("#numpadSheet") ||
-      e.target.closest("#amountInput") ||
-      e.target.closest("#noteInput") ||
-      e.target.closest("#clearOnlyBtn")
+      el && (
+        el.closest("#numpadSheet") ||
+        el.closest("#amountInput") ||
+        el.closest("#noteInput") ||
+        el.closest("#clearOnlyBtn")
+      )
     ) {
       return;
     }
     closeNumpad();
+  });
+
+  window.addEventListener("pageshow", resetViewportScroll);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      closeNumpad();
+      resetViewportScroll();
+    }
   });
 
   document.addEventListener("keydown", (e) => {
