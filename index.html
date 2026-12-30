@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+  <meta name="format-detection" content="telephone=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="QR CHXD 42" />
   <meta name="theme-color" content="#004a99" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1" />
+  <link rel="manifest" href="manifest.json" />
   <title>QR Thanh Toán - CHXD 42</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
@@ -410,10 +415,21 @@
     }
 
     a[href^="tel:"],
-    .info-box a {
+    .info-box a,
+    chrome_annotation {
       color: inherit !important;
       text-decoration: none !important;
+      border-bottom: none !important;
       pointer-events: none !important;
+    }
+
+    .no-detect {
+      display: inline;
+      white-space: nowrap;
+    }
+
+    .no-detect::before {
+      content: attr(data-text);
     }
 
     body.sunlight-mode .info-box {
@@ -960,11 +976,11 @@
         </div>
         <div class="info-line">
           <span class="info-label">STK QR (HDBank):</span>
-          <span class="info-value"><span style="white-space: nowrap;">VPLX<span>0440</span><span>0059</span></span></span>
+          <span class="info-value"><span class="no-detect" data-text="VPLX04400059"></span></span>
         </div>
         <div class="info-line">
           <span class="info-label">Nội dung:</span>
-          <span class="info-value" style="font-size: 11px;">MID <span style="white-space: nowrap;">0044<span>0068</span><span>0000018</span></span> PLX KHANHHOA CH 42 CK thanh toan</span>
+          <span class="info-value" style="font-size: 11px;">MID <span class="no-detect" data-text="004400680000018"></span> PLX KHANHHOA CH 42 CK thanh toan</span>
         </div>
       </div>
     </div>
